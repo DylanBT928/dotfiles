@@ -48,8 +48,8 @@
           tooltip-format = "RAM: {used:0.1f}GiB / {total:0.1f}GiB\nSwap: {swapUsed:0.1f}GiB / {swapTotal:0.1f}GiB";
         };
         network = {
-          format-wifi = "NET: {bandwidthTotalBits}";
-          format-ethernet = "NET: {bandwidthTotalBits}";
+          format-wifi = "NET: {bandwidthTotalBytes}";
+          format-ethernet = "NET: {bandwidthTotalBytes}";
           format-disconnected = "DISCONNECTED";
           interval = 10;
           tooltip = false;
