@@ -1,8 +1,20 @@
 {
+  pkgs,
+  ...
+}:
+
+{
   programs.yazi = {
     enable = true;
     settings = {
       opener = {
+        edit = [
+          {
+            run = ''${pkgs.neovim}/bin/nvim "$@"'';
+            block = true;
+            for = "unix";
+          }
+        ];
         pdf = [
           {
             run = ''zathura "$@"'';
@@ -18,6 +30,10 @@
       };
       open = {
         prepend_rules = [
+          {
+            url = "text/*";
+            use = "edit";
+          }
           {
             mime = "application/pdf";
             use = "pdf";
