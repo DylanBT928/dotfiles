@@ -19,6 +19,7 @@
     ./modules/nh.nix
     ./modules/nix-ld.nix
     ./modules/nix.nix
+    ./modules/ollama.nix
     ./modules/print.nix
     ./modules/ssh.nix
     ./modules/steam.nix
