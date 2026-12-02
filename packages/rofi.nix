@@ -17,6 +17,6 @@
       "emoji"
     ];
     font = "FiraCode Nerd Font";
-    theme = "Monokai";
+    theme = "gruvbox-dark-soft";
   };
 }
