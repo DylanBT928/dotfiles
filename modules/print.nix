@@ -1,21 +1,8 @@
 {
-  pkgs,
-  ...
-}:
-
-{
   services.printing = {
     enable = true;
-    drivers = with pkgs; [
-      cups-filters
-      cups-browsed
-    ];
+    browsed.enable = false;
   };
 
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
-
+  services.avahi.enable = true;
 }
