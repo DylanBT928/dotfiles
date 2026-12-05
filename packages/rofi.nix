@@ -11,12 +11,14 @@
       rofi-calc
       rofi-emoji
     ];
-    modes = [
-      "drun"
-      "calc"
-      "emoji"
-    ];
-    font = "FiraCode Nerd Font";
     theme = "gruvbox-dark-soft";
+    settings = {
+      modes = [
+        "drun"
+        "calc"
+        "emoji"
+      ];
+      font = "FiraCode Nerd Font";
+    };
   };
 }
