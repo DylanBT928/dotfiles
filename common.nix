@@ -32,7 +32,7 @@
   environment.systemPackages = with pkgs; [
     discord
     neovim
-    obsidian
+    (obsidian.override { electron = electron_43; })
     spotify
     bat
     tree
