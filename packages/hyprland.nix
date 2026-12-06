@@ -5,8 +5,8 @@
 
 let
   mainMod = "SUPER";
-  terminal = "foot";
-  fileManager = "foot -e yazi";
+  terminal = "kitty";
+  fileManager = "kitty -e yazi";
   menu = "rofi -show drun";
   calc = "rofi -show calc";
   emoji = "rofi -show emoji";

@@ -3,10 +3,10 @@
     ./packages/btop.nix
     ./packages/fastfetch.nix
     ./packages/fish.nix
-    ./packages/foot.nix
     ./packages/gtk.nix
     ./packages/helium.nix
     ./packages/hyprland.nix
+    ./packages/kitty.nix
     ./packages/mako.nix
     ./packages/nvim.nix
     ./packages/opencode.nix
