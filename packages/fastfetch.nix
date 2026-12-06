@@ -17,6 +17,7 @@
         key = {
           type = "string";
           alignment = "right";
+          width = 9;
         };
       };
       modules = [
