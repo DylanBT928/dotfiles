@@ -10,20 +10,20 @@
       opener = {
         edit = [
           {
-            run = ''${pkgs.neovim}/bin/nvim "$@"'';
+            run = "${pkgs.neovim}/bin/nvim -- %s";
             block = true;
             for = "unix";
           }
         ];
         pdf = [
           {
-            run = ''zathura "$@"'';
+            run = "zathura -- %s";
             orphan = true;
           }
         ];
         mpv = [
           {
-            run = ''mpv "$@"'';
+            run = "mpv -- %s";
             orphan = true;
           }
         ];
@@ -31,7 +31,7 @@
       open = {
         prepend_rules = [
           {
-            url = "text/*";
+            mime = "text/*";
             use = "edit";
           }
           {
