@@ -11,6 +11,8 @@ let
   calc = "rofi -show calc";
   emoji = "rofi -show emoji";
   browser = "helium";
+  music = "spotify";
+  discord = "discord";
 in
 {
   wayland.windowManager.hyprland = {
@@ -26,6 +28,8 @@ in
       local calc = "${calc}"
       local emoji = "${emoji}"
       local browser = "${browser}"
+      local music = "${music}"
+      local discord = "${discord}"
 
       -- Monitors
       hl.monitor({ output = "eDP-1", mode = "1920x1200@60", position = "0x0", scale = 1 })
@@ -131,9 +135,10 @@ in
       hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
       hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd(calc))
       hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd(emoji))
-      hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("discord"))
       hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("obsidian"))
       hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("steam"))
+      hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
+      hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(discord))
       hl.bind(mainMod .. " + Delete", hl.dsp.exit())
       hl.bind(mainMod .. " + SHIFT + Delete", hl.dsp.exec_cmd("poweroff"))
 
