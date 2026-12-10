@@ -10,6 +10,7 @@
       background_opacity = "0.9";
       background_blur = 1;
       wheel_scroll_multiplier = "10.0";
+      touch_scroll_multiplier = "10.0";
       background = "#2b2c2e";
       foreground = "#d2d8d9";
       cursor = "#708183";
