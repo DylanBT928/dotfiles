@@ -27,6 +27,7 @@
     ./modules/time.nix
     ./modules/udev.nix
     ./modules/users.nix
+    ./modules/vpn.nix
   ];
 
   environment.systemPackages = with pkgs; [
