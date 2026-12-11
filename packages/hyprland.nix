@@ -219,7 +219,7 @@ in
 
       -- Screenshot
       hl.bind(mainMod .. " + SHIFT + S",
-        hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy]]))
+        hl.dsp.exec_cmd([[hyprshot --freeze --mode region --output-folder ~/Pictures/Screenshots --filename "screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"]]))
 
       -- Window rules
       hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
@@ -234,11 +234,10 @@ in
 
   home.packages = with pkgs; [
     brightnessctl
-    grim
+    hyprpicker
+    hyprshot
     playerctl
-    slurp
     swaybg
-    wl-clipboard
   ];
 
   xdg.portal.config.common.default = "*";
