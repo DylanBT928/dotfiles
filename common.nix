@@ -64,6 +64,7 @@
     bibata-cursors
     asmfmt
     asciiquarium
+    cppman
   ];
 
   system.stateVersion = "26.05";
