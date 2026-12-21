@@ -139,8 +139,8 @@ in
           XF86AudioLowerVolume = whileLocked true "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
           XF86AudioMute = whileLocked false "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           XF86AudioMicMute = whileLocked false "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && (wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && brightnessctl -d '*micmute*' set 1 || brightnessctl -d '*micmute*' set 0)";
-          XF86MonBrightnessUp = whileLocked true "spawn brightnessctl -e4 -n2 set 5%+";
-          XF86MonBrightnessDown = whileLocked true "spawn brightnessctl -e4 -n2 set 5%-";
+          XF86MonBrightnessUp = whileLocked true "spawn brightnessctl -c backlight -n2 set 5%+";
+          XF86MonBrightnessDown = whileLocked true "spawn brightnessctl -c backlight -n2 set 5%-";
         };
     };
   };
