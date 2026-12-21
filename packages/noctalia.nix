@@ -52,6 +52,7 @@
       widget.workspaces = {
         style = "minimal";
         focused_color = "primary";
+        focused_output_only = true;
         occupied_color = "on_surface";
         empty_color = "on_surface";
         change_color_on_hover = false;
