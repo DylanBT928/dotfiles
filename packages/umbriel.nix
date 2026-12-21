@@ -8,6 +8,7 @@
 
   programs.umbriel = {
     enable = true;
+    package = null;
     settings = {
       general.autostart = [ "noctalia" ];
       layout.gap = 5;

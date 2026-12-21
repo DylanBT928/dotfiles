@@ -49,7 +49,13 @@
         font_family = "FiraCode Nerd Font";
         font_weight = 400;
       };
-      widget.workspaces.style = "minimal";
+      widget.workspaces = {
+        style = "minimal";
+        focused_color = "primary";
+        occupied_color = "on_surface";
+        empty_color = "on_surface";
+        change_color_on_hover = false;
+      };
       widget.clock = {
         format = "{:%A %b %d | %I:%M:%S %p}";
         actions.left = "panel-toggle control-center home";
