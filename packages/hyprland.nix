@@ -133,6 +133,7 @@ in
       hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
       hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+      hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
       hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd(calc))
       hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd(emoji))
       hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("obsidian"))
