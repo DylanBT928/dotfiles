@@ -60,7 +60,6 @@
     nyancat
     cl-wordle
     ponysay
-    bibata-cursors
     asmfmt
     asciiquarium
     cppman

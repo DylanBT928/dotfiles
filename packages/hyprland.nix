@@ -225,6 +225,7 @@ in
   };
 
   home.packages = with pkgs; [
+    bibata-cursors
     brightnessctl
     playerctl
   ];

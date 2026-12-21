@@ -1,6 +1,7 @@
 {
   inputs,
   lib,
+  pkgs,
   ...
 }:
 
@@ -66,6 +67,7 @@ in
         cursor = {
           theme = "Bibata-Modern-Classic";
           size = 20;
+          follows_focus = true;
         };
         focus.follows_mouse = "sloppy";
         mouse = {
@@ -91,6 +93,7 @@ in
       layout = {
         mode = "dwindle";
         gap = 5;
+        dwindle.new_toward_cursor = true;
       };
       scratchpad = [
         {
@@ -141,4 +144,10 @@ in
         };
     };
   };
+
+  home.packages = with pkgs; [
+    bibata-cursors
+    brightnessctl
+    playerctl
+  ];
 }
