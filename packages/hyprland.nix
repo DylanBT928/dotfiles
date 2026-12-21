@@ -7,9 +7,6 @@ let
   mainMod = "SUPER";
   terminal = "kitty";
   fileManager = "kitty -e yazi";
-  menu = "rofi -show drun";
-  calc = "rofi -show calc";
-  emoji = "rofi -show emoji";
   browser = "helium";
   music = "spotify";
   discord = "discord";
@@ -24,9 +21,6 @@ in
       local mainMod = "${mainMod}"
       local terminal = "${terminal}"
       local fileManager = "${fileManager}"
-      local menu = "${menu}"
-      local calc = "${calc}"
-      local emoji = "${emoji}"
       local browser = "${browser}"
       local music = "${music}"
       local discord = "${discord}"
@@ -38,9 +32,7 @@ in
 
       -- Startup commands
       hl.on("hyprland.start", function()
-        hl.exec_cmd("waybar")
         hl.exec_cmd("noctalia")
-        hl.exec_cmd("swaybg -i ${../assets/ascii-landscape.png} -m stretch")
         hl.exec_cmd("brightnessctl --device='*micmute*' set 0")
       end)
 
@@ -132,16 +124,14 @@ in
       hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
       hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-      hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-      hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-      hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd(calc))
-      hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd(emoji))
+      hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center home"))
+      hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
       hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("obsidian"))
       hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("steam"))
       hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
       hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(discord))
-      hl.bind(mainMod .. " + Delete", hl.dsp.exit())
-      hl.bind(mainMod .. " + SHIFT + Delete", hl.dsp.exec_cmd("poweroff"))
+      hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+      hl.bind(mainMod .. " + SHIFT + Delete", hl.dsp.exec_cmd("noctalia msg session shutdown"))
 
       -- Window management
       hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -234,10 +224,7 @@ in
 
   home.packages = with pkgs; [
     brightnessctl
-    hyprpicker
-    hyprshot
     playerctl
-    swaybg
   ];
 
   xdg.portal.config.common.default = "*";

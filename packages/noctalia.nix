@@ -39,6 +39,7 @@
           "battery"
           "notifications"
         ];
+        thickness = 20;
         widget_spacing = 20;
         margin_ends = 0;
         margin_edge = 0;
@@ -106,6 +107,7 @@
         address = "Westminster, California";
       };
       weather.unit = "imperial";
+      lockscreen.transition_duration = 1000;
       notification = {
         enable_daemon = true;
         position = "top_right";
