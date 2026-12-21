@@ -48,8 +48,8 @@ let
         key = if i == 9 then "0" else workspace;
       in
       {
-        "Mod+${key}" = once "workspace-switch ${workspace} --create";
-        "Mod+Shift+${key}" = once "window-move-to-workspace ${workspace} --create";
+        "Mod+${key}" = once "workspace-switch --index ${workspace}";
+        "Mod+Shift+${key}" = once "window-move-to-workspace --index ${workspace}";
       }
     ) 10
   );
@@ -99,7 +99,7 @@ in
         }
       ];
       output = lib.genAttrs [ "eDP-1" "DP-1" "HDMI-A-1" ] (_: {
-        workspaces = "global";
+        workspaces = "dynamic";
         workspace_axis = "horizontal";
       });
       keybinds =

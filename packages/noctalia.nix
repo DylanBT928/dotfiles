@@ -55,6 +55,7 @@
         focused_output_only = true;
         occupied_color = "on_surface";
         empty_color = "on_surface";
+        hide_when_empty = true;
         change_color_on_hover = false;
       };
       widget.clock = {
