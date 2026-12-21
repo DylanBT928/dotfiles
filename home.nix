@@ -11,6 +11,7 @@
     ./packages/noctalia.nix
     ./packages/nvim.nix
     ./packages/opencode.nix
+    ./packages/umbriel.nix
     ./packages/waybar.nix
     ./packages/yazi.nix
     ./packages/zathura.nix
