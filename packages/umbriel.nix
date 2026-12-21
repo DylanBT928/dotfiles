@@ -15,29 +15,73 @@ let
     allow_when_locked = true;
   };
 
+  resizeByDirection = pkgs.writeShellScript "umbriel-resize-direction" ''
+    set -e
+    direction=$1
+    case "$direction" in
+      left)  edge=width-left;  opposite=width-right ;;
+      right) edge=width-right; opposite=width-left ;;
+      up)    edge=height-up;   opposite=height-down ;;
+      down)  edge=height-down; opposite=height-up ;;
+      *) exit 2 ;;
+    esac
+    windows=$(umbriel windows --json)
+    workspaces=$(umbriel workspaces --json)
+    delta=$(printf '%s\n' "$windows" | ${lib.getExe pkgs.jq} -r \
+      --arg direction "$direction" --argjson workspaces "$workspaces" '
+      def overlaps(a; b; c; d): a < d and c < b;
+      (first(.[] | select(.active and .visible)) // empty) as $tile
+      | if $tile.floating or $tile.fullscreen then "+0.02"
+        elif ($tile.scratchpad == "magic" or any($workspaces[];
+          .id == $tile.workspace and .layout == "dwindle"
+        )) then
+          if any(.[];
+            .id != $tile.id and .visible and (.floating or .minimized | not)
+            and .output == $tile.output and .workspace == $tile.workspace
+            and .scratchpad == $tile.scratchpad
+            and (
+              if $direction == "left" or $direction == "right" then
+                overlaps(.y; .y + .h; $tile.y; $tile.y + $tile.h)
+                and (if $direction == "left" then .x + .w <= $tile.x
+                     else .x >= $tile.x + $tile.w end)
+              else
+                overlaps(.x; .x + .w; $tile.x; $tile.x + $tile.w)
+                and (if $direction == "up" then .y + .h <= $tile.y
+                     else .y >= $tile.y + $tile.h end)
+              end
+            )
+          ) then "+0.02" else "-0.02" end
+        else "+0.02" end
+    ')
+    case "$delta" in
+      +0.02) exec umbriel msg "window-modify-$edge" "$delta" ;;
+      -0.02) exec umbriel msg "window-modify-$opposite" "$delta" ;;
+    esac
+  '';
+
   directionBinds =
-    direction: resize: keys:
+    direction: keys:
     lib.mergeAttrsList (
       map (key: {
         "Mod+${key}" = once "window-focus-${direction}";
         "Mod+Shift+${key}" = once "window-move-${direction}";
-        "Mod+Ctrl+${key}" = "window-modify-${resize}";
+        "Mod+Ctrl+${key}" = "spawn ${resizeByDirection} ${direction}";
       }) keys
     );
   directionalBinds =
-    directionBinds "left" "primary-extent -0.02" [
+    directionBinds "left" [
       "H"
       "Left"
     ]
-    // directionBinds "right" "primary-extent +0.02" [
+    // directionBinds "right" [
       "L"
       "Right"
     ]
-    // directionBinds "up" "secondary-extent -0.02" [
+    // directionBinds "up" [
       "K"
       "Up"
     ]
-    // directionBinds "down" "secondary-extent +0.02" [
+    // directionBinds "down" [
       "J"
       "Down"
     ];
