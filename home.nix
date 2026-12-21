@@ -8,7 +8,6 @@
     ./packages/helium.nix
     ./packages/hyprland.nix
     ./packages/kitty.nix
-    ./packages/mako.nix
     ./packages/noctalia.nix
     ./packages/nvim.nix
     ./packages/opencode.nix

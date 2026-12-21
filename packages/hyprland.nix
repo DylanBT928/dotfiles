@@ -39,7 +39,7 @@ in
       -- Startup commands
       hl.on("hyprland.start", function()
         hl.exec_cmd("waybar")
-        hl.exec_cmd("mako")
+        hl.exec_cmd("noctalia")
         hl.exec_cmd("swaybg -i ${../assets/ascii-landscape.png} -m stretch")
         hl.exec_cmd("brightnessctl --device='*micmute*' set 0")
       end)
@@ -219,8 +219,7 @@ in
         { locked = true })
 
       -- Screenshot
-      hl.bind(mainMod .. " + SHIFT + S",
-        hl.dsp.exec_cmd([[hyprshot --freeze --mode region --output-folder ~/Pictures/Screenshots --filename "screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"]]))
+      hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
       -- Window rules
       hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })

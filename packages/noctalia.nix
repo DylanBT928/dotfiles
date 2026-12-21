@@ -2,7 +2,30 @@
   programs.noctalia = {
     enable = true;
     settings = {
-      shell.font_family = "FiraCode Nerd Font";
+      shell = {
+        screenshot = {
+          freeze_screen = true;
+          save_to_file = true;
+          directory = "~/Pictures/Screenshots";
+          filename_pattern = "screenshot_%Y-%m-%d_%H-%M-%S";
+          append_mode_suffix = false;
+          format = "png";
+        };
+        font_family = "FiraCode Nerd Font";
+        avatar_path = "/etc/nixos/assets/kitty.png";
+        circular_avatar = false;
+        time_format = "{:%-I:%M %p}";
+        screen_time_enabled = false;
+        panel = {
+          launcher_placement = "attached";
+          clipboard_placement = "attached";
+        };
+        launcher = {
+          layout = "simple";
+          categories = false;
+          app_grid = true;
+        };
+      };
       bar.default = {
         start = [
           "workspaces"
@@ -14,6 +37,7 @@
           "ram"
           "volume"
           "battery"
+          "notifications"
         ];
         widget_spacing = 20;
         margin_ends = 0;
@@ -24,9 +48,10 @@
         font_family = "FiraCode Nerd Font";
         font_weight = 400;
       };
+      widget.workspaces.style = "minimal";
       widget.clock = {
         format = "{:%A %b %d | %I:%M:%S %p}";
-        actions.left = "panel-open control-center home";
+        actions.left = "panel-toggle control-center home";
       };
       widget.cpu = {
         type = "sysmon";
@@ -34,7 +59,7 @@
         visualization = "none";
         show_glyph = false;
         custom_label = "CPU:";
-        actions.left = "panel-open control-center system";
+        actions.left = "panel-toggle control-center system";
       };
       widget.gpu = {
         type = "sysmon";
@@ -42,7 +67,7 @@
         visualization = "none";
         show_glyph = false;
         custom_label = "GPU:";
-        actions.left = "panel-open control-center system";
+        actions.left = "panel-toggle control-center system";
       };
       widget.ram = {
         type = "sysmon";
@@ -50,19 +75,22 @@
         visualization = "none";
         show_glyph = false;
         custom_label = "RAM:";
-        actions.left = "panel-open control-center system";
+        actions.left = "panel-toggle control-center system";
       };
       widget.volume = {
         show_glyph = false;
         custom_label = "VOL: ";
-        actions.left = "panel-open control-center audio";
+        actions.left = "panel-toggle control-center audio";
       };
       widget.battery = {
         show_glyph = false;
         custom_label = "BAT: ";
-        actions.left = "panel-open control-center power";
+        actions.left = "panel-toggle control-center power";
       };
+      widget.notifications.hide_when_no_unread = true;
       control_center = {
+        show_avatar_border = false;
+        width = 800;
         show_shortcut_labels = false;
         shortcuts = [
           { type = "wifi"; }
@@ -78,6 +106,10 @@
         address = "Westminster, California";
       };
       weather.unit = "imperial";
+      notification = {
+        enable_daemon = true;
+        position = "top_right";
+      };
       theme = {
         mode = "dark";
         source = "community";
