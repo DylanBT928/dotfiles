@@ -11,9 +11,12 @@
     package = null;
     settings = {
       general.autostart = [ "noctalia" ];
-      layout.gap = 5;
+      layout = {
+        mode = "dwindle";
+        gap = 5;
+      };
       keybinds = {
-        "Mod" = "spawn noctalia msg panel-toggle launcher";
+        "Mod" = "spawn noctalia msg panel-toggle control-center home";
         "Mod+Q" = "window-close";
         "Mod+B" = "spawn helium";
         "Mod+D" = "spawn kitty";
