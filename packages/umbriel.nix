@@ -169,7 +169,9 @@ in
 
           "Mod+Q" = once "window-close";
           "Mod+V" = once "window-toggle-floating";
-          "Mod+F" = once "window-toggle-fullscreen";
+          "Mod+F" = once "window-toggle-maximize";
+          "Mod+Shift+F" = once "window-toggle-fullscreen";
+          "Mod+Ctrl+F" = once "window-toggle-windowed-fullscreen";
           "Mod+A" = "scratchpad-toggle magic";
           "Mod+Shift+A" = "window-move-to-scratchpad magic";
           "Mod+WheelUp" = "workspace-next";
