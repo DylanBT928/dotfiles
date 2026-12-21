@@ -1,6 +1,7 @@
 {
   imports = [
     ./packages/btop.nix
+    ./packages/discord.nix
     ./packages/fastfetch.nix
     ./packages/fish.nix
     ./packages/gtk.nix
