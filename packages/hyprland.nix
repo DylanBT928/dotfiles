@@ -124,7 +124,9 @@ in
       hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
       hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-      hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center home"))
+      hl.bind(mainMod .. " + SUPER_L",
+        hl.dsp.exec_cmd("noctalia msg panel-toggle control-center home"),
+        { release = true })
       hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
       hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("obsidian"))
       hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("steam"))
