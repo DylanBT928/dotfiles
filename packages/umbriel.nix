@@ -119,8 +119,8 @@ in
         };
         focus.follows_mouse = "sloppy";
         mouse = {
-          natural_scroll = true;
-          scroll_factor = 0.2;
+          natural_scroll = false;
+          scroll_factor = 1.0;
         };
         touchpad = {
           natural_scroll = true;
