@@ -106,7 +106,10 @@ in
     enable = true;
     package = null;
     settings = {
-      general.autostart = [ "noctalia" ];
+      general = {
+        autostart = [ "noctalia" ];
+        show_cheatsheet = false;
+      };
       input = {
         cursor = {
           theme = "Bibata-Modern-Classic";
