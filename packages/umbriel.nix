@@ -137,7 +137,10 @@ in
       layout = {
         mode = "dwindle";
         gap = 5;
-        dwindle.new_toward_cursor = true;
+        dwindle = {
+          preserve_split = true;
+          new_toward_cursor = true;
+        };
       };
       scratchpad = [
         {
