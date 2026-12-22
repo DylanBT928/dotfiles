@@ -63,8 +63,8 @@ let
     direction: keys:
     lib.mergeAttrsList (
       map (key: {
-        "Mod+${key}" = once "window-focus-${direction}";
-        "Mod+Shift+${key}" = once "window-move-${direction}";
+        "Mod+${key}" = once "window-focus-or-output-${direction}";
+        "Mod+Shift+${key}" = once "window-move-or-output-${direction}";
         "Mod+Ctrl+${key}" = "spawn ${resizeByDirection} ${direction}";
       }) keys
     );
@@ -93,8 +93,9 @@ let
         key = if i == 9 then "0" else workspace;
       in
       {
-        "Mod+${key}" = once "workspace-switch --index ${workspace}";
-        "Mod+Shift+${key}" = once "window-move-to-workspace --index ${workspace}";
+        "Mod+${key}" = once "workspace-switch ${workspace} --create";
+        "Mod+Ctrl+${key}" = once "workspace-switch ${workspace} --create --pull";
+        "Mod+Shift+${key}" = once "window-move-to-workspace ${workspace} --create";
       }
     ) 10
   );
@@ -151,8 +152,9 @@ in
           layout.mode = "dwindle";
         }
       ];
+      workspaces.cross_output_switch = "focus";
       output = lib.genAttrs [ "eDP-1" "DP-1" "HDMI-A-1" ] (_: {
-        workspaces = "dynamic";
+        workspaces = "global";
         workspace_axis = "horizontal";
       });
       keybinds =
