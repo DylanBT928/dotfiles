@@ -153,7 +153,14 @@ in
         }
       ];
       workspaces.cross_output_switch = "focus";
-      output = lib.genAttrs [ "eDP-1" "DP-1" "HDMI-A-1" ] (_: {
+      output = lib.genAttrs [ "eDP-1" "DP-1" "HDMI-A-1" ] (name: {
+        mode =
+          {
+            "eDP-1" = "1920x1200@60";
+            "DP-1" = "1920x1080@180";
+            "HDMI-A-1" = "1920x1080@75";
+          }
+          .${name};
         workspaces = "global";
         workspace_axis = "horizontal";
       });
